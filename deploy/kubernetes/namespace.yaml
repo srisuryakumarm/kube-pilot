@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: qpilot-dev
+  labels:
+    app.kubernetes.io/part-of: kubepilot
+    app.kubernetes.io/managed-by: kubepilot
+    kubepilot.io/environment: development

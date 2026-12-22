@@ -1,0 +1,3 @@
+-- Seed data placeholder for local development.
+-- KubePilot does not insert hardcoded fake dashboard statistics, clusters, or credentials.
+-- Register clusters, create applications, and run deployments through the KubePilot UI or API.

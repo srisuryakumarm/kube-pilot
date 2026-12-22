@@ -1,0 +1,39 @@
+# Git & Docs
+.git
+.github
+.gitignore
+.dockerignore
+docs
+README.md
+*.md
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.pfx
+*.kubeconfig
+kubeconfig*
+
+# .NET build artifacts
+**/bin
+**/obj
+**/TestResults
+**/coverage
+
+# Node / Angular artifacts
+**/node_modules
+**/dist
+**/.angular
+**/out-tsc
+**/tmp
+
+# Logs & OS
+**/*.log
+.DS_Store
+Thumbs.db
+.idea
+.vscode

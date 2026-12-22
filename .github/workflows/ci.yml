@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  db-script-check:
+    name: Verify Database Script Generator
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify generated scripts.sql is up to date
+        run: |
+          chmod +x ./generate-db-script.sh
+          ./generate-db-script.sh --check
+
+  backend:
+    name: Build and Test .NET Backend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        working-directory: backend
+        run: dotnet restore QPilot.sln
+
+      - name: Build solution
+        working-directory: backend
+        run: dotnet build QPilot.sln --no-restore --configuration Release
+
+      - name: Run unit tests
+        working-directory: backend
+        run: dotnet test tests/QPilot.UnitTests/QPilot.UnitTests.csproj --no-build --configuration Release --verbosity normal
+
+      - name: Run integration tests (PostgreSQL Testcontainers)
+        working-directory: backend
+        run: dotnet test tests/QPilot.IntegrationTests/QPilot.IntegrationTests.csproj --no-build --configuration Release --verbosity normal
+
+  frontend:
+    name: Build and Test Angular Frontend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build production bundle
+        working-directory: frontend
+        run: npm run build -- --configuration production
+
+      - name: Run unit tests
+        working-directory: frontend
+        run: npm test -- --watch=false
+
+  docker-build:
+    name: Validate Docker Builds
+    runs-on: ubuntu-latest
+    needs: [ backend, frontend, db-script-check ]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build backend image
+        run: docker build -t kubepilot-backend:ci -f backend/Dockerfile .
+
+      - name: Build frontend image
+        run: docker build -t kubepilot-frontend:ci -f frontend/Dockerfile frontend
+
+      - name: Validate docker-compose.yml
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          rm -f .env

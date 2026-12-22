@@ -1,0 +1,80 @@
+<div class="app-shell">
+  <aside class="sidebar" [class.open]="navOpen()" aria-label="Main navigation">
+    <a class="brand" routerLink="/dashboard" (click)="closeNav()">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 20 6.5 20 17.5 12 22 4 17.5 4 6.5 12 2" />
+          <circle cx="12" cy="12" r="3" />
+          <line x1="12" y1="2" x2="12" y2="9" />
+          <line x1="20" y1="6.5" x2="14.6" y2="10.5" />
+          <line x1="4" y1="6.5" x2="9.4" y2="10.5" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">KubePilot</span>
+        <span class="brand-tag">Control Plane</span>
+      </span>
+    </a>
+
+    <nav class="nav-list">
+      <a class="nav-item" routerLink="/dashboard" routerLinkActive="active" (click)="closeNav()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" routerLink="/clusters" routerLinkActive="active" (click)="closeNav()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="6" rx="1.5" />
+          <rect x="3" y="14" width="18" height="6" rx="1.5" />
+          <circle cx="7" cy="7" r="1" fill="currentColor" />
+          <circle cx="7" cy="17" r="1" fill="currentColor" />
+        </svg>
+        <span>Clusters</span>
+      </a>
+      <a class="nav-item" routerLink="/applications" routerLinkActive="active" (click)="closeNav()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 2L3 7l9 5 9-5-9-5z" />
+          <path d="M3 12l9 5 9-5" />
+          <path d="M3 17l9 5 9-5" />
+        </svg>
+        <span>Applications</span>
+      </a>
+      <a class="nav-item" routerLink="/deployments" routerLinkActive="active" (click)="closeNav()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 19V5" />
+          <path d="M5 12l7-7 7 7" />
+          <line x1="5" y1="20" x2="19" y2="20" />
+        </svg>
+        <span>Deployments</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="env-label">Namespace Scope</div>
+      <div class="env-badge mono">qpilot-dev</div>
+    </div>
+  </aside>
+
+  @if (navOpen()) {
+    <div class="sidebar-backdrop" (click)="closeNav()" aria-hidden="true"></div>
+  }
+
+  <div class="main-column">
+    <header class="topbar">
+      <button type="button" class="menu-toggle btn btn-secondary btn-sm" (click)="toggleNav()" aria-label="Toggle navigation menu">
+        Menu
+      </button>
+      <div class="topbar-meta">
+        <span class="phase-pill">Phase 1 · Foundation</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

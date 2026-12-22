@@ -1,0 +1,10 @@
+namespace QPilot.Domain.Enums;
+
+public enum ApplicationStatus
+{
+    Draft,
+    Deploying,
+    Deployed,
+    Degraded,
+    Failed
+}

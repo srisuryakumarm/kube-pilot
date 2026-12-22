@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\QPilot.Application\QPilot.Application.csproj" />
+    <ProjectReference Include="..\QPilot.Infrastructure\QPilot.Infrastructure.csproj" />
+    <ProjectReference Include="..\QPilot.Domain\QPilot.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Serilog.AspNetCore" />
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+  </ItemGroup>
+</Project>
