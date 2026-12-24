@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\KubePilot.Application\KubePilot.Application.csproj" />
+    <ProjectReference Include="..\KubePilot.Infrastructure\KubePilot.Infrastructure.csproj" />
+    <ProjectReference Include="..\KubePilot.Domain\KubePilot.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Serilog.AspNetCore" />
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+  </ItemGroup>
+</Project>

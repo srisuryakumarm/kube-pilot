@@ -4,10 +4,10 @@ services:
     container_name: kubepilot-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-qpilot}
-      POSTGRES_USER: ${POSTGRES_USER:-qpilot_admin}
+      POSTGRES_DB: ${POSTGRES_DB:-kubepilot}
+      POSTGRES_USER: ${POSTGRES_USER:-kubepilot_admin}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-      POSTGRES_APP_USER: ${POSTGRES_APP_USER:-qpilot_app}
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER:-kubepilot_app}
       POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env}
     ports:
       # Bound strictly to localhost; 5433 avoids conflicting with a local PostgreSQL on 5432.
@@ -37,14 +37,14 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
       ASPNETCORE_URLS: http://+:8080
-      ConnectionStrings__QPilotDatabase: Host=postgres;Port=5432;Database=${POSTGRES_DB:-qpilot};Username=${POSTGRES_APP_USER:-qpilot_app};Password=${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env};Search Path=pilot
+      ConnectionStrings__KubePilotDatabase: Host=postgres;Port=5432;Database=${POSTGRES_DB:-kubepilot};Username=${POSTGRES_APP_USER:-kubepilot_app};Password=${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env};Search Path=pilot
       Cors__AllowedOrigins__0: http://localhost:${FRONTEND_CONTAINER_PORT:-4200}
       Cors__AllowedOrigins__1: http://127.0.0.1:${FRONTEND_CONTAINER_PORT:-4200}
-      Kubernetes__UseInClusterConfig: ${QPILOT_K8S_USE_IN_CLUSTER:-false}
-      Kubernetes__DefaultContext: ${QPILOT_K8S_CONTEXT:-docker-desktop}
-      Kubernetes__DefaultNamespace: ${QPILOT_K8S_DEFAULT_NAMESPACE:-qpilot-dev}
-      Kubernetes__AllowedNamespaces__0: qpilot-dev
-      Kubernetes__DeploymentTimeoutSeconds: ${QPILOT_K8S_DEPLOYMENT_TIMEOUT_SECONDS:-120}
+      Kubernetes__UseInClusterConfig: ${KUBEPILOT_K8S_USE_IN_CLUSTER:-false}
+      Kubernetes__DefaultContext: ${KUBEPILOT_K8S_CONTEXT:-docker-desktop}
+      Kubernetes__DefaultNamespace: ${KUBEPILOT_K8S_DEFAULT_NAMESPACE:-kube-pilot-dev}
+      Kubernetes__AllowedNamespaces__0: kube-pilot-dev
+      Kubernetes__DeploymentTimeoutSeconds: ${KUBEPILOT_K8S_DEPLOYMENT_TIMEOUT_SECONDS:-120}
     ports:
       - "127.0.0.1:${API_PORT:-5080}:8080"
     healthcheck:

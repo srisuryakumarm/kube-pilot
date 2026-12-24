@@ -7,8 +7,8 @@ This roadmap outlines KubePilot's staged evolution. **Phase 1 — Foundation** i
 ## Phase 1 — Foundation *(Completed)*
 
 - **Objectives**: Establish a clean monorepo, working full-stack application, canonical PostgreSQL schema with deterministic script generation, real Kubernetes deployment workflow, automated tests, Docker packaging, and documentation.
-- **Major Features**: Dashboard powered by live API/DB data, Cluster registration & health checks, Application CRUD, real Kubernetes `Deployment` + `ClusterIP` `Service` rollout, audit trail, namespace isolation (`qpilot-dev`).
-- **Deliverables**: `frontend/` (Angular 22), `backend/` (.NET 10 `QPilot.sln`), `db-scripts/` + `scripts.sql` + Bash/PowerShell generators, `deploy/kubernetes/`, Dockerfiles, `docker-compose.yml`, CI workflow, unit & Testcontainers integration tests, documentation.
+- **Major Features**: Dashboard powered by live API/DB data, Cluster registration & health checks, Application CRUD, real Kubernetes `Deployment` + `ClusterIP` `Service` rollout, audit trail, namespace isolation (`kube-pilot-dev`).
+- **Deliverables**: `frontend/` (Angular 22), `backend/` (.NET 10 `KubePilot.sln`), `db-scripts/` + `scripts.sql` + Bash/PowerShell generators, `deploy/kubernetes/`, Dockerfiles, `docker-compose.yml`, CI workflow, unit & Testcontainers integration tests, documentation.
 - **Dependencies**: Docker Desktop, Kubernetes cluster, .NET 10 SDK, Node.js 24.
 - **Technical Considerations**: Single schema authority (SQL scripts), no stored kubeconfig credentials, least-privilege DB and K8s RBAC.
 - **Completion Criteria**: Production builds pass, automated tests pass, `scripts.sql` is deterministic and idempotent, and at least one real workload deploys end-to-end through the UI.

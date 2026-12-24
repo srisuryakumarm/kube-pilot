@@ -4,7 +4,7 @@ set -euo pipefail
 # Runs once when the PostgreSQL container initializes a brand-new data directory.
 # Creates the pilot schema (owned by admin) and a least-privilege application role.
 
-APP_USER="${POSTGRES_APP_USER:-qpilot_app}"
+APP_USER="${POSTGRES_APP_USER:-kubepilot_app}"
 APP_PASSWORD="${POSTGRES_APP_PASSWORD:-}"
 
 if [[ -z "$APP_PASSWORD" ]]; then

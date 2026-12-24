@@ -2,7 +2,7 @@
 
 **KubePilot** is a Kubernetes deployment and release management platform built as a modular monorepo with **Angular 22**, **.NET 10 LTS**, **PostgreSQL 18**, **Docker**, and native **Kubernetes API** integration.
 
-> **Naming conventions:** The GitHub repository and local directory are named **`kube-pilot`**. The product name is **KubePilot**. The .NET solution uses **`QPilot.sln`**, the PostgreSQL database is **`qpilot`**, the canonical schema is **`pilot`**, and the isolated Kubernetes development namespace is **`qpilot-dev`**.
+> **Naming conventions:** The GitHub repository and local directory are named **`kube-pilot`**. The product name is **KubePilot**. The .NET solution uses **`KubePilot.sln`**, the PostgreSQL database is **`kubepilot`**, the canonical schema is **`pilot`**, and the isolated Kubernetes development namespace is **`kube-pilot-dev`**.
 
 ---
 
@@ -21,9 +21,9 @@
 ## Architecture Summary
 
 - **Frontend (`frontend/`)**: Angular 22.3 standalone components, Signals, `OnPush`, lazy-loaded routes, strict TypeScript & templates, typed reactive forms, RFC 7807 error interceptor, Vitest unit tests.
-- **Backend (`backend/`)**: Modular monolith (`QPilot.Domain`, `QPilot.Application`, `QPilot.Infrastructure`, `QPilot.Api`), Central Package Management (`Directory.Packages.props`), `TreatWarningsAsErrors=true`, FluentValidation, Serilog, Swagger/OpenAPI (Development), `KubernetesClient` 21.0.41 (with `YamlDotNet` pinned to `18.1.2`).
-- **Database (`db-scripts/` + `scripts.sql`)**: PostgreSQL 18, database `qpilot`, dedicated `pilot` schema (zero tables in `public`), versioned immutable migrations (`V0001`, `V0002`), least-privilege runtime role `qpilot_app`.
-- **Kubernetes (`deploy/kubernetes/`)**: Isolated `qpilot-dev` namespace with namespace-scoped least-privilege RBAC (`Role` + `RoleBinding`).
+- **Backend (`backend/`)**: Modular monolith (`KubePilot.Domain`, `KubePilot.Application`, `KubePilot.Infrastructure`, `KubePilot.Api`), Central Package Management (`Directory.Packages.props`), `TreatWarningsAsErrors=true`, FluentValidation, Serilog, Swagger/OpenAPI (Development), `KubernetesClient` 21.0.41 (with `YamlDotNet` pinned to `18.1.2`).
+- **Database (`db-scripts/` + `scripts.sql`)**: PostgreSQL 18, database `kubepilot`, dedicated `pilot` schema (zero tables in `public`), versioned immutable migrations (`V0001`, `V0002`), least-privilege runtime role `kubepilot_app`.
+- **Kubernetes (`deploy/kubernetes/`)**: Isolated `kube-pilot-dev` namespace with namespace-scoped least-privilege RBAC (`Role` + `RoleBinding`).
 
 See [docs/architecture.md](docs/architecture.md) for Mermaid diagrams and detailed design decisions.
 
@@ -50,7 +50,7 @@ See [docs/architecture.md](docs/architecture.md) for Mermaid diagrams and detail
 ```text
 kube-pilot/
 ├── frontend/                   # Angular 22 application, Dockerfile, nginx.conf
-├── backend/                    # QPilot.sln, src/*, tests/*, Dockerfile
+├── backend/                    # KubePilot.sln, src/*, tests/*, Dockerfile
 ├── db-scripts/                 # Canonical PostgreSQL SQL scripts
 │   ├── 00-schema/              # pilot.schema.sql
 │   ├── 10-types/               # Composite types
@@ -60,7 +60,7 @@ kube-pilot/
 │   ├── 50-procedures/          # SPC / SPU / SPD / SPS routines
 │   ├── 60-indexes/             # Non-unique indexes
 │   └── 70-seed/                # Seed placeholder (no fake data)
-├── deploy/kubernetes/          # qpilot-dev namespace & least-privilege RBAC
+├── deploy/kubernetes/          # kube-pilot-dev namespace & least-privilege RBAC
 ├── docs/                       # Architecture, DB, K8s, API, setup, roadmap, screenshots
 ├── scripts/                    # apply-db-script.(sh|ps1) & postgres-init/
 ├── .github/workflows/ci.yml    # GitHub Actions CI pipeline
@@ -90,7 +90,7 @@ kube-pilot/
 
 ## Quick Start (Recommended Local Development Mode)
 
-Running PostgreSQL in Docker and the Backend + Frontend on the host allows `QPilot.Api` to connect safely to Docker Desktop Kubernetes at `https://127.0.0.1:6443` using your host `~/.kube/config` without rewriting URLs or weakening TLS verification.
+Running PostgreSQL in Docker and the Backend + Frontend on the host allows `KubePilot.Api` to connect safely to Docker Desktop Kubernetes at `https://127.0.0.1:6443` using your host `~/.kube/config` without rewriting URLs or weakening TLS verification.
 
 ### 1. Configure Environment
 
@@ -100,7 +100,7 @@ cp .env.example .env
 
 Replace the placeholder passwords (`CHANGE_ME_LOCAL_ADMIN_PASSWORD` and `CHANGE_ME_LOCAL_APP_PASSWORD`) in `.env` with strong local values. `.env` is gitignored and must never be committed.
 
-> **Port defaults:** Docker PostgreSQL publishes on `127.0.0.1:5433` (avoiding collision with a local PostgreSQL on `5432`), and `QPilot.Api` listens on `http://localhost:5080` (avoiding macOS AirPlay on `5000`).
+> **Port defaults:** Docker PostgreSQL publishes on `127.0.0.1:5433` (avoiding collision with a local PostgreSQL on `5432`), and `KubePilot.Api` listens on `http://localhost:5080` (avoiding macOS AirPlay on `5000`).
 
 ### 2. Start PostgreSQL and Apply `scripts.sql`
 
@@ -143,10 +143,10 @@ PG_DB="$(grep '^POSTGRES_DB=' .env | cut -d= -f2-)"
 
 ASPNETCORE_ENVIRONMENT=Development \
 ASPNETCORE_URLS=http://localhost:5080 \
-ConnectionStrings__QPilotDatabase="Host=127.0.0.1;Port=${PG_PORT};Database=${PG_DB};Username=${APP_USER};Password=${APP_PASS};Search Path=pilot" \
+ConnectionStrings__KubePilotDatabase="Host=127.0.0.1;Port=${PG_PORT};Database=${PG_DB};Username=${APP_USER};Password=${APP_PASS};Search Path=pilot" \
 Kubernetes__DefaultContext=docker-desktop \
-Kubernetes__DefaultNamespace=qpilot-dev \
-dotnet run --project backend/src/QPilot.Api/QPilot.Api.csproj --no-launch-profile
+Kubernetes__DefaultNamespace=kube-pilot-dev \
+dotnet run --project backend/src/KubePilot.Api/KubePilot.Api.csproj --no-launch-profile
 ```
 
 API endpoints:
@@ -172,16 +172,16 @@ Open `http://127.0.0.1:4200/`.
 2. Open **Applications** -> click **Create Application**:
    - Name: `nginx-demo`
    - Cluster: `Docker Desktop Local`
-   - Image: `nginx`, Tag: `alpine`, Port: `80`, Namespace: `qpilot-dev`
+   - Image: `nginx`, Tag: `alpine`, Port: `80`, Namespace: `kube-pilot-dev`
 3. Click **Deploy** next to `nginx-demo` -> click **Deploy to Kubernetes**.
 4. Confirm status transitions to **Succeeded** with **`1/1`** ready replicas.
 5. Verify directly in Kubernetes:
 
 ```bash
-kubectl get deployments -n qpilot-dev
-kubectl get services -n qpilot-dev
-kubectl get pods -n qpilot-dev
-kubectl port-forward -n qpilot-dev svc/nginx-demo 8081:80
+kubectl get deployments -n kube-pilot-dev
+kubectl get services -n kube-pilot-dev
+kubectl get pods -n kube-pilot-dev
+kubectl port-forward -n kube-pilot-dev svc/nginx-demo 8081:80
 ```
 
 Visit `http://127.0.0.1:8081` to confirm `nginx` is serving traffic.
@@ -199,7 +199,7 @@ docker compose up -d
 - Backend API: `http://127.0.0.1:5080`
 - PostgreSQL: `127.0.0.1:5433`
 
-> **Note:** When `QPilot.Api` runs inside a container, a host kubeconfig pointing to `https://127.0.0.1:6443` will not reach the host's Docker Desktop Kubernetes API server. Use the host-run backend mode above for live local cluster deployments.
+> **Note:** When `KubePilot.Api` runs inside a container, a host kubeconfig pointing to `https://127.0.0.1:6443` will not reach the host's Docker Desktop Kubernetes API server. Use the host-run backend mode above for live local cluster deployments.
 
 ---
 
@@ -211,10 +211,10 @@ docker compose up -d
 
 # 2. Backend build + unit tests + Testcontainers PostgreSQL integration tests
 cd backend
-dotnet restore QPilot.sln
-dotnet build QPilot.sln --no-restore --configuration Release
-dotnet test tests/QPilot.UnitTests/QPilot.UnitTests.csproj --no-build --configuration Release
-dotnet test tests/QPilot.IntegrationTests/QPilot.IntegrationTests.csproj --no-build --configuration Release
+dotnet restore KubePilot.sln
+dotnet build KubePilot.sln --no-restore --configuration Release
+dotnet test tests/KubePilot.UnitTests/KubePilot.UnitTests.csproj --no-build --configuration Release
+dotnet test tests/KubePilot.IntegrationTests/KubePilot.IntegrationTests.csproj --no-build --configuration Release
 
 # 3. Frontend production build + Vitest unit tests
 cd ../frontend
@@ -235,7 +235,7 @@ npm test -- --watch=false
 
 ## Screenshots
 
-Genuine screenshots captured against the live KubePilot stack, PostgreSQL 18 (`qpilot`), and Docker Desktop Kubernetes `v1.36.1` (`qpilot-dev`):
+Genuine screenshots captured against the live KubePilot stack, PostgreSQL 18 (`kubepilot`), and Docker Desktop Kubernetes `v1.36.1` (`kube-pilot-dev`):
 
 - [Dashboard](docs/screenshots/dashboard.png)
 - [Clusters](docs/screenshots/clusters.png)

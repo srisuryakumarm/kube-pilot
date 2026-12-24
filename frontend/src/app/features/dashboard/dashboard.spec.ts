@@ -19,7 +19,7 @@ describe('DashboardPage', () => {
         id: 'c1',
         name: 'Docker Desktop',
         contextName: 'docker-desktop',
-        defaultNamespace: 'qpilot-dev',
+        defaultNamespace: 'kube-pilot-dev',
         status: 'Connected',
         kubernetesVersion: 'v1.36.1',
         lastHealthCheckAt: new Date().toISOString(),

@@ -15,9 +15,9 @@ All error responses follow **RFC 7807 Problem Details** (`application/problem+js
 
 ### `GET /api/health/live`
 
-Liveness check confirming `QPilot.Api` is running.
+Liveness check confirming `KubePilot.Api` is running.
 
-- `200 OK`: `{ "status": "Healthy", "service": "QPilot.Api", "timestamp": "..." }`
+- `200 OK`: `{ "status": "Healthy", "service": "KubePilot.Api", "timestamp": "..." }`
 
 ### `GET /api/health/ready`
 
@@ -62,7 +62,7 @@ Request body (`CreateClusterRequest`):
 {
   "name": "Docker Desktop Local",
   "contextName": "docker-desktop",
-  "defaultNamespace": "qpilot-dev"
+  "defaultNamespace": "kube-pilot-dev"
 }
 ```
 
@@ -70,7 +70,7 @@ Validation rules:
 
 - `name`: required, max 150 characters, unique.
 - `contextName`: required, max 200 characters, unique.
-- `defaultNamespace`: optional (defaults to `qpilot-dev`), valid DNS-1123 label, reserved namespaces blocked, must be in `Kubernetes:AllowedNamespaces`.
+- `defaultNamespace`: optional (defaults to `kube-pilot-dev`), valid DNS-1123 label, reserved namespaces blocked, must be in `Kubernetes:AllowedNamespaces`.
 
 Responses: `201 Created`, `400 Bad Request`, `403 Forbidden`, `409 Conflict`.
 
@@ -113,7 +113,7 @@ Request body (`CreateApplicationRequest`):
   "defaultImageTag": "alpine",
   "containerPort": 80,
   "clusterId": "<cluster-uuid>",
-  "namespace": "qpilot-dev"
+  "namespace": "kube-pilot-dev"
 }
 ```
 

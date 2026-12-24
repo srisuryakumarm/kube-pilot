@@ -17,7 +17,7 @@ During Phase 1 environment verification on macOS arm64:
 | `kubectl` Client Version | `v1.36.1` |
 | Node | `docker-desktop` (`Ready`, `control-plane`, `docker://29.10.2`) |
 | Default StorageClass | `hostpath` (`docker.io/hostpath`) |
-| KubePilot Namespace | `qpilot-dev` |
+| KubePilot Namespace | `kube-pilot-dev` |
 
 Verify your active cluster with read-only commands before applying manifests:
 
@@ -35,7 +35,7 @@ kubectl get storageclass
 
 ## 2. Connectivity Architecture
 
-`QPilot.Infrastructure.Kubernetes` exposes three focused services behind Application-layer interfaces:
+`KubePilot.Infrastructure.Kubernetes` exposes three focused services behind Application-layer interfaces:
 
 - `IKubernetesClusterService` (`KubernetesClusterService`): reads safe context metadata (`ContextName`, `ApiServerEndpoint`, `IsCurrentContext`) from kubeconfig. **Never exposes certificates, private keys, or bearer tokens.**
 - `IKubernetesHealthService` (`KubernetesHealthService`): queries `/version` and verifies target namespace existence (`Connected`, `Degraded`, or `Disconnected`).
@@ -54,14 +54,14 @@ Docker Desktop's Kubernetes kubeconfig points to `https://127.0.0.1:6443`. Insid
 
 KubePilot intentionally does **not** rewrite kubeconfig endpoints or disable TLS verification inside Docker. Instead:
 
-- **Recommended local mode for Kubernetes deployments**: Run PostgreSQL in Docker Compose, and run `QPilot.Api` + Angular on the host.
+- **Recommended local mode for Kubernetes deployments**: Run PostgreSQL in Docker Compose, and run `KubePilot.Api` + Angular on the host.
 - **Full Compose mode** (`docker compose up`): Runs PostgreSQL, Backend, and Frontend together for UI/API/DB checks; live host-cluster deployments require either host-run backend or a cluster-accessible kubeconfig / in-cluster deployment.
 
 ---
 
 ## 3. Namespace Isolation and RBAC
 
-KubePilot strictly restricts deployments to configured allowed namespaces (`qpilot-dev` by default). It explicitly rejects:
+KubePilot strictly restricts deployments to configured allowed namespaces (`kube-pilot-dev` by default). It explicitly rejects:
 
 - `default`
 - `kube-system`
@@ -78,9 +78,9 @@ kubectl apply -f deploy/kubernetes/rbac.yaml
 
 `deploy/kubernetes/rbac.yaml` creates:
 
-- `ServiceAccount/qpilot-deployer` in `qpilot-dev`
-- `Role/qpilot-deployer-role` (least-privilege verbs on `deployments`, `replicasets`, `services`, `pods`, `events` in `qpilot-dev` only)
-- `RoleBinding/qpilot-deployer-binding`
+- `ServiceAccount/kube-pilot-deployer` in `kube-pilot-dev`
+- `Role/kube-pilot-deployer-role` (least-privilege verbs on `deployments`, `replicasets`, `services`, `pods`, `events` in `kube-pilot-dev` only)
+- `RoleBinding/kube-pilot-deployer-binding`
 
 No `ClusterRole` or cluster-wide admin rights are created.
 
@@ -111,9 +111,9 @@ Deployment polling checks every 2 seconds until `observedGeneration >= generatio
 ## 5. Inspecting Deployed Workloads
 
 ```bash
-kubectl get deployments -n qpilot-dev
-kubectl get services -n qpilot-dev
-kubectl get pods -n qpilot-dev
+kubectl get deployments -n kube-pilot-dev
+kubectl get services -n kube-pilot-dev
+kubectl get pods -n kube-pilot-dev
 ```
 
 ### Port-Forwarding a Sample Application
@@ -121,7 +121,7 @@ kubectl get pods -n qpilot-dev
 For a sample workload like `nginx-demo` listening on port `80`:
 
 ```bash
-kubectl port-forward -n qpilot-dev svc/nginx-demo 8081:80
+kubectl port-forward -n kube-pilot-dev svc/nginx-demo 8081:80
 ```
 
 Then open `http://127.0.0.1:8081`.

@@ -24,6 +24,6 @@ describe('App shell', () => {
     expect(el.textContent).toContain('Clusters');
     expect(el.textContent).toContain('Applications');
     expect(el.textContent).toContain('Deployments');
-    expect(el.textContent).toContain('qpilot-dev');
+    expect(el.textContent).toContain('kube-pilot-dev');
   });
 });

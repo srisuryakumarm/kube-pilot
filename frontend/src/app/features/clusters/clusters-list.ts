@@ -70,7 +70,7 @@ import { TimeAgoPipe } from '../../shared/pipes/time-ago.pipe';
 
               <div class="form-field">
                 <label for="cluster-namespace">Target Namespace *</label>
-                <input id="cluster-namespace" type="text" formControlName="defaultNamespace" placeholder="qpilot-dev" />
+                <input id="cluster-namespace" type="text" formControlName="defaultNamespace" placeholder="kube-pilot-dev" />
                 <span class="field-hint">Reserved namespaces (default, kube-system) are blocked.</span>
                 @if (form.controls.defaultNamespace.touched && form.controls.defaultNamespace.invalid) {
                   <span class="field-error">Must be a valid DNS-1123 label (lowercase letters, digits, hyphens).</span>
@@ -215,7 +215,7 @@ export class ClustersListPage implements OnInit {
   protected readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.maxLength(150)]],
     contextName: ['', [Validators.required, Validators.maxLength(200)]],
-    defaultNamespace: ['qpilot-dev', [Validators.required, Validators.pattern(/^[a-z0-9]([-a-z0-9]*[a-z0-9])?$/), Validators.maxLength(63)]]
+    defaultNamespace: ['kube-pilot-dev', [Validators.required, Validators.pattern(/^[a-z0-9]([-a-z0-9]*[a-z0-9])?$/), Validators.maxLength(63)]]
   });
 
   ngOnInit(): void {
@@ -251,7 +251,7 @@ export class ClustersListPage implements OnInit {
     this.form.patchValue({
       name: ctx.contextName === 'docker-desktop' ? 'Docker Desktop Local' : ctx.contextName,
       contextName: ctx.contextName,
-      defaultNamespace: 'qpilot-dev'
+      defaultNamespace: 'kube-pilot-dev'
     });
     this.showForm.set(true);
   }
@@ -268,7 +268,7 @@ export class ClustersListPage implements OnInit {
       next: created => {
         this.submitting.set(false);
         this.showForm.set(false);
-        this.form.reset({ name: '', contextName: '', defaultNamespace: 'qpilot-dev' });
+        this.form.reset({ name: '', contextName: '', defaultNamespace: 'kube-pilot-dev' });
         this.feedback.set({
           kind: 'success',
           message: `Cluster '${created.name}' registered with status ${created.status}.`

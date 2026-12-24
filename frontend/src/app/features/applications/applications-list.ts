@@ -96,7 +96,7 @@ import { TimeAgoPipe } from '../../shared/pipes/time-ago.pipe';
 
               <div class="form-field">
                 <label for="app-namespace">Namespace *</label>
-                <input id="app-namespace" type="text" formControlName="namespace" placeholder="qpilot-dev" />
+                <input id="app-namespace" type="text" formControlName="namespace" placeholder="kube-pilot-dev" />
                 @if (form.controls.namespace.touched && form.controls.namespace.invalid) {
                   <span class="field-error">Must be a valid DNS-1123 label.</span>
                 }
@@ -214,7 +214,7 @@ export class ApplicationsListPage implements OnInit {
     containerImage: ['nginx', [Validators.required, Validators.maxLength(500)]],
     defaultImageTag: ['alpine', [Validators.required, Validators.maxLength(128)]],
     containerPort: [80, [Validators.required, Validators.min(1), Validators.max(65535)]],
-    namespace: ['qpilot-dev', [Validators.required, Validators.pattern(/^[a-z0-9]([-a-z0-9]*[a-z0-9])?$/), Validators.maxLength(63)]],
+    namespace: ['kube-pilot-dev', [Validators.required, Validators.pattern(/^[a-z0-9]([-a-z0-9]*[a-z0-9])?$/), Validators.maxLength(63)]],
     repositoryUrl: [''],
     description: ['']
   });
@@ -282,7 +282,7 @@ export class ApplicationsListPage implements OnInit {
           containerImage: 'nginx',
           defaultImageTag: 'alpine',
           containerPort: 80,
-          namespace: 'qpilot-dev',
+          namespace: 'kube-pilot-dev',
           repositoryUrl: '',
           description: ''
         });

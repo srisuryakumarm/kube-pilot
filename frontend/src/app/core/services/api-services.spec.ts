@@ -39,7 +39,7 @@ describe('Core API services', () => {
   it('ClusterService posts registration requests and triggers health check', () => {
     const service = TestBed.inject(ClusterService);
 
-    service.create({ name: 'Local', contextName: 'docker-desktop', defaultNamespace: 'qpilot-dev' }).subscribe();
+    service.create({ name: 'Local', contextName: 'docker-desktop', defaultNamespace: 'kube-pilot-dev' }).subscribe();
     const postReq = httpMock.expectOne(`${environment.apiBaseUrl}/clusters`);
     expect(postReq.request.method).toBe('POST');
     expect(postReq.request.body.contextName).toBe('docker-desktop');
@@ -60,7 +60,7 @@ describe('Core API services', () => {
       defaultImageTag: 'alpine',
       containerPort: 80,
       clusterId: 'c1',
-      namespace: 'qpilot-dev'
+      namespace: 'kube-pilot-dev'
     }).subscribe();
 
     const req = httpMock.expectOne(`${environment.apiBaseUrl}/applications`);

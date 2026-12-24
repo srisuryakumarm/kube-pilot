@@ -36,19 +36,19 @@ jobs:
 
       - name: Restore dependencies
         working-directory: backend
-        run: dotnet restore QPilot.sln
+        run: dotnet restore KubePilot.sln
 
       - name: Build solution
         working-directory: backend
-        run: dotnet build QPilot.sln --no-restore --configuration Release
+        run: dotnet build KubePilot.sln --no-restore --configuration Release
 
       - name: Run unit tests
         working-directory: backend
-        run: dotnet test tests/QPilot.UnitTests/QPilot.UnitTests.csproj --no-build --configuration Release --verbosity normal
+        run: dotnet test tests/KubePilot.UnitTests/KubePilot.UnitTests.csproj --no-build --configuration Release --verbosity normal
 
       - name: Run integration tests (PostgreSQL Testcontainers)
         working-directory: backend
-        run: dotnet test tests/QPilot.IntegrationTests/QPilot.IntegrationTests.csproj --no-build --configuration Release --verbosity normal
+        run: dotnet test tests/KubePilot.IntegrationTests/KubePilot.IntegrationTests.csproj --no-build --configuration Release --verbosity normal
 
   frontend:
     name: Build and Test Angular Frontend

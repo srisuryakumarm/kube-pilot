@@ -20,7 +20,7 @@
 | Service | Host Port | Reason |
 | --- | --- | --- |
 | PostgreSQL (Docker) | `127.0.0.1:5433` | Avoids collision with local Homebrew PostgreSQL on `5432` |
-| Backend API (`QPilot.Api`) | `127.0.0.1:5080` | Avoids collision with macOS AirPlay Receiver on `5000` |
+| Backend API (`KubePilot.Api`) | `127.0.0.1:5080` | Avoids collision with macOS AirPlay Receiver on `5000` |
 | Frontend (`ng serve` / Nginx) | `127.0.0.1:4200` | Standard Angular dev port |
 
 All ports are configurable in `.env`.
@@ -64,8 +64,8 @@ All ports are configurable in `.env`.
 
    ASPNETCORE_ENVIRONMENT=Development \
    ASPNETCORE_URLS=http://localhost:5080 \
-   ConnectionStrings__QPilotDatabase="Host=127.0.0.1;Port=${PG_PORT};Database=${PG_DB};Username=${APP_USER};Password=${APP_PASS};Search Path=pilot" \
-   dotnet run --project backend/src/QPilot.Api/QPilot.Api.csproj --no-launch-profile
+   ConnectionStrings__KubePilotDatabase="Host=127.0.0.1;Port=${PG_PORT};Database=${PG_DB};Username=${APP_USER};Password=${APP_PASS};Search Path=pilot" \
+   dotnet run --project backend/src/KubePilot.Api/KubePilot.Api.csproj --no-launch-profile
    ```
 
 6. Start the Angular frontend:

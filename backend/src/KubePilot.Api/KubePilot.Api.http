@@ -1,0 +1,24 @@
+@KubePilot_HostAddress = http://localhost:5080
+
+GET {{KubePilot_HostAddress}}/api/health/live
+Accept: application/json
+
+###
+GET {{KubePilot_HostAddress}}/api/health/ready
+Accept: application/json
+
+###
+GET {{KubePilot_HostAddress}}/api/dashboard
+Accept: application/json
+
+###
+GET {{KubePilot_HostAddress}}/api/clusters
+Accept: application/json
+
+###
+GET {{KubePilot_HostAddress}}/api/applications
+Accept: application/json
+
+###
+GET {{KubePilot_HostAddress}}/api/deployments
+Accept: application/json

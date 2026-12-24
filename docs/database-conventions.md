@@ -1,6 +1,6 @@
 # Database Conventions and Script Management
 
-All KubePilot database objects reside in PostgreSQL database **`qpilot`** under a single dedicated schema: **`pilot`**. Project objects are never created in the `public` schema.
+All KubePilot database objects reside in PostgreSQL database **`kubepilot`** under a single dedicated schema: **`pilot`**. Project objects are never created in the `public` schema.
 
 Versioned SQL scripts under `db-scripts/` are the **sole canonical source of truth** for schema evolution. EF Core migrations and `Database.EnsureCreated()` are intentionally not used.
 
@@ -184,7 +184,7 @@ Add a versioned migration (e.g., `V0004__add_deployment_labels.sql`) creating th
 
 ## 8. Backup Considerations
 
-- Back up the `qpilot` database regularly with `pg_dump --format=custom --schema=pilot "$DATABASE_URL" > qpilot-pilot-$(date +%Y%m%d).dump`.
+- Back up the `kubepilot` database regularly with `pg_dump --format=custom --schema=pilot "$DATABASE_URL" > kubepilot-pilot-$(date +%Y%m%d).dump`.
 - Match `pg_dump` major version to PostgreSQL server major version (PostgreSQL 18).
 - Test restores into an isolated database before relying on backups.
 - Docker Compose persists data in named volume `kubepilot-pgdata` mounted at `/var/lib/postgresql` (PostgreSQL 18+ image convention). Never delete this volume unless you intend to wipe local development data.

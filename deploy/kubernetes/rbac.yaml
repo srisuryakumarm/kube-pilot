@@ -3,8 +3,8 @@
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: qpilot-deployer
-  namespace: qpilot-dev
+  name: kube-pilot-deployer
+  namespace: kube-pilot-dev
   labels:
     app.kubernetes.io/part-of: kubepilot
     app.kubernetes.io/component: deployer
@@ -12,8 +12,8 @@ metadata:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: qpilot-deployer-role
-  namespace: qpilot-dev
+  name: kube-pilot-deployer-role
+  namespace: kube-pilot-dev
   labels:
     app.kubernetes.io/part-of: kubepilot
     app.kubernetes.io/component: deployer
@@ -37,16 +37,16 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: qpilot-deployer-binding
-  namespace: qpilot-dev
+  name: kube-pilot-deployer-binding
+  namespace: kube-pilot-dev
   labels:
     app.kubernetes.io/part-of: kubepilot
     app.kubernetes.io/component: deployer
 subjects:
   - kind: ServiceAccount
-    name: qpilot-deployer
-    namespace: qpilot-dev
+    name: kube-pilot-deployer
+    namespace: kube-pilot-dev
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
-  name: qpilot-deployer-role
+  name: kube-pilot-deployer-role
